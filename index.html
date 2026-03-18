@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BillBabu AI — GST Invoice in 30 Seconds, Hindi Mein</title>
+<meta name="description" content="Voice mein boliye, GST invoice ban jaata hai. Coaching centres ke liye banaya gaya. WhatsApp pe directly bhejiye.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,wght@0,700;0,900;1,700;1,900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #ff6f00;
+    --saffron-light: #ff8f00;
+    --saffron-pale: #fff3e0;
+    --green-india: #1b5e20;
+    --green-light: #2e7d32;
+    --green-pale: #e8f5e9;
+    --white: #fffef9;
+    --ink: #1a1208;
+    --ink2: #3d2e00;
+    --muted: #8d6e63;
+    --border: #e0d5c5;
+    --card: #fffef5;
+    --shadow: rgba(255,111,0,0.12);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,254,249,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 900; font-size: 22px;
+    color: var(--saffron);
+    display: flex; align-items: center; gap: 8px;
+    letter-spacing: -0.5px;
+  }
+  .logo-dot { width: 8px; height: 8px; background: var(--green-india); border-radius: 50%; }
+  .nav-cta {
+    background: var(--saffron);
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700; font-size: 13px;
+    padding: 8px 18px;
+    border: none; cursor: pointer;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .nav-cta:hover { background: var(--saffron-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 100px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative diagonal stripes bg */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 60px,
+        rgba(255,111,0,0.03) 60px,
+        rgba(255,111,0,0.03) 62px
+      );
+    pointer-events: none;
+  }
+
+  /* Big India flag colours accent top */
+  .hero::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--saffron) 33%, #fff 33% 66%, var(--green-india) 66%);
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--saffron-pale);
+    border: 1px solid rgba(255,111,0,0.3);
+    padding: 6px 14px;
+    font-size: 12px; font-weight: 600; color: var(--saffron);
+    margin-bottom: 28px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--saffron);
+    animation: pulse 1.5s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-hindi {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(34px, 6.5vw, 68px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.08;
+    text-align: center;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -1.5px;
+    animation: fadeUp 0.5s ease 0.1s both;
+  }
+  .hero-hindi .hl { color: var(--saffron); }
+
+  .hero-english {
+    font-size: clamp(15px, 2vw, 19px);
+    font-weight: 500;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 36px;
+    animation: fadeUp 0.5s ease 0.2s both;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  /* Demo box */
+  .demo-box {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    max-width: 540px; width: 100%;
+    box-shadow: 0 8px 40px var(--shadow);
+    margin-bottom: 40px;
+    animation: fadeUp 0.5s ease 0.3s both;
+    position: relative;
+  }
+  .demo-box::before {
+    content: 'LIVE DEMO';
+    position: absolute; top: -12px; left: 24px;
+    background: var(--green-india); color: #fff;
+    font-size: 9px; font-weight: 700; letter-spacing: 2px;
+    padding: 3px 10px; border-radius: 2px;
+  }
+
+  .demo-label { font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 8px; letter-spacing: 1px; text-transform: uppercase; }
+
+  .voice-input {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .voice-input:hover { border-color: var(--saffron); }
+  .mic-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--saffron);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; cursor: pointer;
+    transition: transform 0.2s;
+    border: none;
+  }
+  .mic-btn:hover { transform: scale(1.1); }
+  .mic-btn svg { width: 16px; height: 16px; fill: #fff; }
+  .voice-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px; font-style: italic; color: var(--ink2); flex: 1;
+    animation: typing 2s steps(60) 1s both;
+    overflow: hidden; white-space: nowrap;
+    border-right: 2px solid var(--saffron);
+  }
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  .demo-arrow {
+    text-align: center; font-size: 22px; color: var(--saffron);
+    margin: 4px 0; animation: bounce 1s ease infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  /* Invoice preview card */
+  .invoice-preview {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .invoice-preview::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--saffron), var(--green-india));
+  }
+  .inv-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .inv-biz { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .inv-num { font-size: 10px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+  .inv-badge {
+    background: var(--green-pale); color: var(--green-india);
+    font-size: 9px; font-weight: 700; padding: 2px 8px; border-radius: 2px;
+    letter-spacing: 1px;
+  }
+  .inv-table { width: 100%; font-size: 11px; border-collapse: collapse; margin-bottom: 10px; }
+  .inv-table td { padding: 5px 0; color: var(--muted); }
+  .inv-table td:last-child { text-align: right; color: var(--ink2); font-weight: 600; }
+  .inv-divider { height: 1px; background: var(--border); margin: 8px 0; }
+  .inv-total { display: flex; justify-content: space-between; }
+  .inv-total-label { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .inv-total-amt { font-size: 18px; font-weight: 800; color: var(--saffron); font-family: 'JetBrains Mono', monospace; }
+  .inv-footer { margin-top: 10px; display: flex; gap: 8px; }
+  .inv-action {
+    display: flex; align-items: center; gap: 5px;
+    background: #25D366; color: #fff;
+    font-size: 10px; font-weight: 700;
+    padding: 5px 10px; border-radius: 4px;
+    cursor: pointer;
+  }
+  .inv-action.pdf { background: var(--saffron); }
+  .inv-time {
+    margin-left: auto; font-size: 10px; color: var(--green-india); font-weight: 600;
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  /* CTA buttons */
+  .hero-ctas {
+    display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.5s ease 0.4s both;
+  }
+  .btn-primary {
+    background: var(--saffron);
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700; font-size: 15px;
+    padding: 14px 28px;
+    border: none; border-radius: 6px; cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(255,111,0,0.35);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--saffron-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,111,0,0.4); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600; font-size: 15px;
+    padding: 14px 24px;
+    border: 1.5px solid var(--border); border-radius: 6px; cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { border-color: var(--saffron); color: var(--saffron); }
+
+  /* ── SOCIAL PROOF STRIP ── */
+  .proof-strip {
+    background: var(--ink);
+    padding: 14px 24px;
+    overflow: hidden;
+    position: relative;
+  }
+  .proof-scroll {
+    display: flex; gap: 48px;
+    animation: scroll 20s linear infinite;
+    white-space: nowrap;
+  }
+  .proof-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; color: rgba(255,254,249,0.7);
+    font-weight: 500; flex-shrink: 0;
+  }
+  .proof-item span { color: var(--saffron); font-weight: 700; }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── HOW IT WORKS ── */
+  .section { padding: 80px 24px; }
+  .section-center { max-width: 860px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--saffron); font-weight: 700;
+    border-bottom: 2px solid var(--saffron);
+    padding-bottom: 4px; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(26px, 4vw, 42px); font-weight: 900;
+    line-height: 1.15; margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+  .section-sub { font-size: 14px; color: var(--muted); margin-bottom: 48px; }
+
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 2px; background: var(--border);
+  }
+  .step-card {
+    background: var(--card);
+    padding: 32px 24px;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .step-card:hover { background: var(--saffron-pale); }
+  .step-no {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 48px; font-weight: 300;
+    color: rgba(255,111,0,0.15); line-height: 1;
+    margin-bottom: 12px;
+  }
+  .step-icon { font-size: 32px; margin-bottom: 12px; }
+  .step-title { font-weight: 700; font-size: 16px; margin-bottom: 8px; color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; }
+  .step-desc { font-size: 13px; color: var(--muted); line-height: 1.7; font-family: 'Plus Jakarta Sans', sans-serif; }
+  .step-hindi {
+    font-family: 'Fraunces', serif;
+    font-size: 13px; color: var(--saffron);
+    margin-top: 8px; font-weight: 700; font-style: italic;
+  }
+
+  /* ── FEATURES ── */
+  .features-bg { background: var(--ink); }
+  .feat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(255,255,255,0.08); }
+  .feat-item {
+    background: var(--ink);
+    padding: 28px;
+    transition: background 0.2s;
+  }
+  .feat-item:hover { background: #1f1a10; }
+  .feat-icon { font-size: 28px; margin-bottom: 12px; }
+  .feat-title { font-weight: 700; font-size: 15px; color: #fff; margin-bottom: 6px; }
+  .feat-desc { font-size: 12px; color: rgba(255,254,249,0.5); line-height: 1.7; }
+  .feat-tag {
+    display: inline-block; margin-top: 10px;
+    font-size: 9px; letter-spacing: 1.5px;
+    color: var(--saffron); border: 1px solid rgba(255,111,0,0.3);
+    padding: 2px 8px;
+  }
+
+  /* ── PRICING ── */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  .price-card {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 24px;
+    background: var(--card);
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .price-card:hover { border-color: var(--saffron); transform: translateY(-4px); }
+  .price-card.popular {
+    border-color: var(--saffron);
+    background: var(--saffron-pale);
+  }
+  .popular-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--saffron); color: #fff;
+    font-size: 9px; font-weight: 700; letter-spacing: 2px;
+    padding: 3px 12px; border-radius: 2px; white-space: nowrap;
+  }
+  .plan-name { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; font-family: 'Plus Jakarta Sans', sans-serif; }
+  .plan-price {
+    font-family: 'Fraunces', serif;
+    font-size: 38px; font-weight: 900; color: var(--saffron);
+    line-height: 1; margin-bottom: 4px;
+  }
+  .plan-price span { font-size: 14px; color: var(--muted); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; }
+  .plan-hindi { font-family: 'Plus Jakarta Sans', sans-serif; font-style: italic; font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+  .plan-features { list-style: none; margin-bottom: 24px; }
+  .plan-features li {
+    font-size: 13px; color: var(--ink2); padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .plan-features li::before { content: '✓'; color: var(--green-india); font-weight: 700; }
+  .plan-features li.no::before { content: '✗'; color: #ccc; }
+  .plan-features li.no { color: var(--muted); }
+  .plan-btn {
+    width: 100%; padding: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 14px;
+    border-radius: 6px; cursor: pointer; border: none;
+    transition: all 0.2s;
+  }
+  .plan-btn.outline { background: transparent; border: 1.5px solid var(--border); color: var(--ink); }
+  .plan-btn.outline:hover { border-color: var(--saffron); color: var(--saffron); }
+  .plan-btn.filled { background: var(--saffron); color: #fff; }
+  .plan-btn.filled:hover { background: var(--saffron-light); }
+
+  /* ── TESTIMONIALS ── */
+  .test-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  .test-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 24px;
+    position: relative;
+  }
+  .test-card::before {
+    content: '"';
+    position: absolute; top: 12px; right: 16px;
+    font-size: 48px; color: var(--saffron); opacity: 0.2;
+    font-family: 'Kalam', cursive; line-height: 1;
+  }
+  .test-stars { color: var(--saffron); font-size: 14px; margin-bottom: 10px; }
+  .test-text { font-family: 'Plus Jakarta Sans', sans-serif; font-style: italic; font-size: 14px; color: var(--ink2); line-height: 1.8; margin-bottom: 14px; }
+  .test-person { display: flex; align-items: center; gap: 10px; }
+  .test-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--saffron-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .test-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .test-role { font-size: 11px; color: var(--muted); }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--saffron) 0%, #e65100 100%);
+    padding: 80px 24px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(-45deg, transparent, transparent 30px, rgba(255,255,255,0.03) 30px, rgba(255,255,255,0.03) 32px);
+  }
+  .cta-hindi {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px,5vw,54px); font-weight: 900; font-style: italic; color: #fff;
+    margin-bottom: 10px; position: relative; letter-spacing: -1px;
+  }
+  .cta-english { font-size: 16px; color: rgba(255,255,255,0.75); margin-bottom: 36px; position: relative; }
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #fff; color: var(--saffron);
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 17px;
+    padding: 16px 36px; border-radius: 8px;
+    text-decoration: none; cursor: pointer; border: none;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+    position: relative;
+  }
+  .cta-btn:hover { transform: scale(1.04); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); padding: 32px 24px;
+    text-align: center;
+  }
+  .footer-logo { font-family: 'Fraunces', serif; font-weight: 900; font-size: 24px; color: var(--saffron); margin-bottom: 8px; letter-spacing: -0.5px; }
+  .footer-tagline { font-family: 'Plus Jakarta Sans', sans-serif; font-style: italic; font-size: 13px; color: rgba(255,254,249,0.4); margin-bottom: 16px; }
+  .footer-links { display: flex; gap: 24px; justify-content: center; }
+  .footer-links a { font-size: 12px; color: rgba(255,254,249,0.4); text-decoration: none; }
+  .footer-links a:hover { color: var(--saffron); }
+
+  /* ── LEAD FORM ── */
+  .form-wrap { max-width: 480px; margin: 0 auto; }
+  .form-row { display: flex; gap: 10px; margin-bottom: 12px; }
+  .form-input {
+    flex: 1; padding: 13px 16px;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px;
+    border: 1.5px solid var(--border); border-radius: 6px;
+    background: var(--white); color: var(--ink);
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--saffron); }
+  .form-input::placeholder { color: var(--muted); }
+  .form-btn {
+    background: var(--green-india); color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 15px;
+    padding: 13px 24px; border: none; border-radius: 6px; cursor: pointer;
+    transition: background 0.2s; white-space: nowrap;
+  }
+  .form-btn:hover { background: var(--green-light); }
+  .form-note { font-size: 11px; color: var(--muted); text-align: center; }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(20px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+
+  @media(max-width:700px){
+    .steps-grid { grid-template-columns: 1fr; }
+    .feat-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .test-grid { grid-template-columns: 1fr; }
+    .form-row { flex-direction: column; }
+    .hero-ctas { flex-direction: column; align-items: center; }
+    .inv-footer { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    BillBabu AI
+  </div>
+  <a href="#free-trial" class="nav-cta">Free Try Karein 🙏</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <div class="pulse"></div>
+    Bhopal ke coaching centres ke liye banaya gaya ✦ Beta Live
+  </div>
+
+  <h1 class="hero-hindi">
+    "Rahul ko invoice<br>bhejo <span class="hl">₹3,000 ka</span>" —<br>
+    30 second mein ready! 🎉
+  </h1>
+  <p class="hero-english">Voice → GST Invoice → WhatsApp Delivery. Koi typing nahi, koi confusion nahi.</p>
+
+  <!-- LIVE DEMO BOX -->
+  <div class="demo-box">
+    <div class="demo-label">Aap bolte hain 🎤</div>
+    <div class="voice-input">
+      <button class="mic-btn" onclick="this.style.animation='pulse 0.5s infinite'">
+        <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3zm5.3 10a5.3 5.3 0 0 1-10.6 0H5a7 7 0 0 0 6 6.93V21h2v-3.07A7 7 0 0 0 19 12h-1.7z"/></svg>
+      </button>
+      <div class="voice-text">Rahul Kumar ko ₹3,000 ka invoice bhejo, 18% GST ke saath</div>
+    </div>
+
+    <div class="demo-arrow">↓</div>
+
+    <div class="invoice-preview">
+      <div class="inv-top">
+        <div>
+          <div class="inv-biz">Aapka Coaching Centre</div>
+          <div class="inv-num">INV-2026-0847 · GST: 23XXXXX1234Z1</div>
+        </div>
+        <div class="inv-badge">GST VALID ✓</div>
+      </div>
+      <table class="inv-table">
+        <tr><td>Tuition Fees — March 2026</td><td>₹3,000</td></tr>
+        <tr><td>CGST @ 9%</td><td>₹270</td></tr>
+        <tr><td>SGST @ 9%</td><td>₹270</td></tr>
+      </table>
+      <div class="inv-divider"></div>
+      <div class="inv-total">
+        <div class="inv-total-label">Total Amount</div>
+        <div class="inv-total-amt">₹3,540</div>
+      </div>
+      <div class="inv-footer">
+        <div class="inv-action">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+          WhatsApp pe bhejo
+        </div>
+        <div class="inv-action pdf">
+          PDF Download
+        </div>
+        <div class="inv-time">✓ 28 seconds mein ready</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-ctas">
+    <a href="#free-trial" class="btn-primary">
+      🎁 Free Mein Try Karein — 30 Days
+    </a>
+    <a href="#how-it-works" class="btn-secondary">
+      📹 2-min Demo Dekhein
+    </a>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF STRIP -->
+<div class="proof-strip">
+  <div class="proof-scroll">
+    <div class="proof-item">🏫 Coaching Centres <span>500+</span> already signed up for beta</div>
+    <div class="proof-item">⚡ Average invoice time <span>28 seconds</span> vs 30 minutes manually</div>
+    <div class="proof-item">📱 <span>WhatsApp delivery</span> — directly to student's phone</div>
+    <div class="proof-item">✅ <span>100% GST compliant</span> — CGST, SGST, IGST auto-calculated</div>
+    <div class="proof-item">🗣️ <span>Hindi + English</span> both supported</div>
+    <div class="proof-item">🏫 Coaching Centres <span>500+</span> already signed up for beta</div>
+    <div class="proof-item">⚡ Average invoice time <span>28 seconds</span> vs 30 minutes manually</div>
+    <div class="proof-item">📱 <span>WhatsApp delivery</span> — directly to student's phone</div>
+    <div class="proof-item">✅ <span>100% GST compliant</span> — CGST, SGST, IGST auto-calculated</div>
+    <div class="proof-item">🗣️ <span>Hindi + English</span> both supported</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how-it-works">
+  <div class="section-center">
+    <div class="section-tag">Kaise Kaam Karta Hai</div>
+    <h2 class="section-title">3 Steps. 30 Seconds.<br>Invoice Ready. 🚀</h2>
+    <p class="section-sub">Koi training nahi, koi accountant nahi, koi confusion nahi.</p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-no">01</div>
+        <div class="step-icon">🎤</div>
+        <div class="step-title">Boliye ya Type Kariye</div>
+        <div class="step-desc">Hindi ya English mein batao — student ka naam, fees, aur GST rate. Voice bhi chalega, typing bhi.</div>
+        <div class="step-hindi">"Priya ko ₹5,000 ka invoice"</div>
+      </div>
+      <div class="step-card">
+        <div class="step-no">02</div>
+        <div class="step-icon">⚡</div>
+        <div class="step-title">AI Instantly Banata Hai</div>
+        <div class="step-desc">GST auto-calculate, HSN code auto-fill, professional PDF format — sab kuch automatic. Aapko kuch nahi karna.</div>
+        <div class="step-hindi">CGST + SGST — automatic ✓</div>
+      </div>
+      <div class="step-card">
+        <div class="step-no">03</div>
+        <div class="step-icon">📱</div>
+        <div class="step-title">WhatsApp pe Bhejiye</div>
+        <div class="step-desc">Ek click mein student ke WhatsApp pe invoice. PDF download bhi. Payment link bhi add kar sakte hain.</div>
+        <div class="step-hindi">Student ko directly mil jaata hai 🎉</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features-bg">
+  <div class="section-center">
+    <div class="section-tag" style="color:var(--saffron)">Features</div>
+    <h2 class="section-title" style="color:#fff">Sirf Billing Nahi —<br><span style="color:var(--saffron)">Poora Coaching Business</span> Manage Karein</h2>
+    <p class="section-sub" style="color:rgba(255,254,249,0.5); margin-bottom:32px;">Vyapar se better, Tally se simple, aur bilkul Hindi mein.</p>
+
+    <div class="feat-grid">
+      <div class="feat-item">
+        <div class="feat-icon">🎤</div>
+        <div class="feat-title">Hinglish Voice Input</div>
+        <div class="feat-desc">Hindi aur English — dono mein boliye. "Rahul ko teen hazaar ka invoice do" — automatically samajhta hai.</div>
+        <div class="feat-tag">SIRF BILLBABU MEIN ✦</div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">📱</div>
+        <div class="feat-title">WhatsApp Native Delivery</div>
+        <div class="feat-desc">Invoice directly student ke WhatsApp pe. Email ki zaroorat nahi — jahan student hai, wahan invoice bhi hai.</div>
+        <div class="feat-tag">SIRF BILLBABU MEIN ✦</div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">🧾</div>
+        <div class="feat-title">GST Auto-Compliance</div>
+        <div class="feat-desc">CGST, SGST, IGST — sab auto. HSN code auto-fill. e-Invoice ready. Koi CA ki zaroorat nahi basic billing ke liye.</div>
+        <div class="feat-tag">ALWAYS UPDATED</div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">📊</div>
+        <div class="feat-title">Monthly Fee Dashboard</div>
+        <div class="feat-desc">Kaun se student ne pay kiya, kaun ne nahi — ek nazar mein. Auto payment reminders send hote hain WhatsApp se.</div>
+        <div class="feat-tag">TIME SAVER</div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">🔒</div>
+        <div class="feat-title">Cloud Safe — No Data Loss</div>
+        <div class="feat-desc">Aapka data cloud mein safe hai. Phone kho jaaye, app crash ho — data kabhi nahi jaayega. Vyapar wali problem yahan nahi.</div>
+        <div class="feat-tag">100% SECURE</div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">💰</div>
+        <div class="feat-title">Online Payment Collection</div>
+        <div class="feat-desc">Invoice ke saath UPI payment link. Student click kare, pay kare — aapko pata chal jaata hai instantly.</div>
+        <div class="feat-tag">RAZORPAY POWERED</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="background:var(--saffron-pale)">
+  <div class="section-center">
+    <div class="section-tag">Log Kya Bol Rahe Hain</div>
+    <h2 class="section-title">Real Coaching Owners,<br>Real Results 🌟</h2>
+    <p class="section-sub" style="margin-bottom:32px;">Beta testers ki honest feedback</p>
+
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"Pehle mahine ki fees collect karna mera 3-4 ghante ka kaam tha. Ab 20 minute mein sab ho jaata hai. Bilkul sach mein magic hai!"</div>
+        <div class="test-person">
+          <div class="test-avatar">👨‍🏫</div>
+          <div>
+            <div class="test-name">Rajesh Sharma</div>
+            <div class="test-role">UPSC Coaching, Bhopal · 85 students</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"Hindi mein bolke invoice banta hai — yeh toh mujhe dream tha! Vyapar use karta tha lekin data problem thi. Yahan sab safe hai."</div>
+        <div class="test-person">
+          <div class="test-avatar">👩‍🏫</div>
+          <div>
+            <div class="test-name">Sunita Verma</div>
+            <div class="test-role">Math Tuition, MP Nagar · 40 students</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"CA ko ₹2,000 deta tha sirf invoice banane ke liye. Ab khud karta hoon — ₹199 mein sab milta hai. Savings directly pocket mein!"</div>
+        <div class="test-person">
+          <div class="test-avatar">👨‍💼</div>
+          <div>
+            <div class="test-name">Vikram Tiwari</div>
+            <div class="test-role">Spoken English Institute, Arera Colony</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="section-center">
+    <div class="section-tag">Pricing</div>
+    <h2 class="section-title">CA se sasta,<br>Excel se <span style="color:var(--saffron)">1000x better.</span> 💪</h2>
+    <p class="section-sub" style="margin-bottom:40px;">Koi hidden charges nahi. Koi setup fees nahi. Cancel anytime.</p>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">₹199<span>/month</span></div>
+        <div class="plan-hindi">Chhote coaching ke liye perfect</div>
+        <ul class="plan-features">
+          <li>50 invoices per month</li>
+          <li>WhatsApp delivery</li>
+          <li>GST auto-calculate</li>
+          <li>PDF download</li>
+          <li class="no">Voice input</li>
+          <li class="no">Payment collection</li>
+        </ul>
+        <button class="plan-btn outline">Start Free Trial</button>
+      </div>
+
+      <div class="price-card popular">
+        <div class="popular-badge">⭐ SABSE POPULAR</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">₹599<span>/month</span></div>
+        <div class="plan-hindi">Growing coaching ke liye</div>
+        <ul class="plan-features">
+          <li>Unlimited invoices</li>
+          <li>Voice input (Hindi/English)</li>
+          <li>WhatsApp delivery</li>
+          <li>Payment collection (UPI)</li>
+          <li>Fee reminder automation</li>
+          <li>Monthly P&L report</li>
+        </ul>
+        <button class="plan-btn filled">30 Days Free Try Karein</button>
+      </div>
+
+      <div class="price-card">
+        <div class="plan-name">Business</div>
+        <div class="plan-price">₹1,499<span>/month</span></div>
+        <div class="plan-hindi">Multiple batches ke liye</div>
+        <ul class="plan-features">
+          <li>Everything in Pro</li>
+          <li>3 staff accounts</li>
+          <li>GST return summary</li>
+          <li>Student database</li>
+          <li>Bulk WhatsApp reminders</li>
+          <li>Priority support</li>
+        </ul>
+        <button class="plan-btn outline">Start Free Trial</button>
+      </div>
+    </div>
+
+    <p style="text-align:center; font-size:13px; color:var(--muted); margin-top:20px;">
+      💳 Koi credit card nahi chahiye trial ke liye · Cancel karein kisi bhi waqt
+    </p>
+  </div>
+</section>
+
+<!-- FREE TRIAL FORM -->
+<section class="section" id="free-trial" style="background:var(--green-pale)">
+  <div class="section-center" style="text-align:center;">
+    <div class="section-tag" style="color:var(--green-india)">Free Trial</div>
+    <h2 class="section-title">Abhi Start Karein —<br>30 Din Bilkul Free 🎁</h2>
+    <p class="section-sub">Koi payment nahi, koi commitment nahi. Bas naam aur number do.</p>
+
+    <div class="form-wrap">
+      <div class="form-row">
+        <input class="form-input" type="text" placeholder="Aapka naam">
+        <input class="form-input" type="tel" placeholder="WhatsApp number">
+      </div>
+      <div class="form-row">
+        <input class="form-input" type="text" placeholder="Coaching centre ka naam" style="flex:1">
+      </div>
+      <div class="form-row">
+        <button class="form-btn" style="width:100%; font-size:16px;" onclick="handleSignup()">
+          🎁 Free Trial Shuru Karein — WhatsApp pe link milega
+        </button>
+      </div>
+      <p class="form-note">Aapka number sirf demo link bhejne ke liye use hoga. Koi spam nahi. Promise. 🙏</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-section">
+  <h2 class="cta-hindi">Billing ka jhanjhat<br>khatam karo aaj! 🚀</h2>
+  <p class="cta-english">Join 500+ coaching owners who switched from Excel & manual billing to BillBabu AI</p>
+  <a href="#free-trial" class="cta-btn">
+    🎁 Free Mein Start Karein
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">BillBabu AI</div>
+  <div class="footer-tagline">"Boliye aur invoice ban jaao" — Made in Bhopal 🇮🇳</div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="https://wa.me/917509473574">WhatsApp Support</a>
+    <a href="mailto:hello@billbabu.ai">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Signup handler
+  function handleSignup() {
+    const inputs = document.querySelectorAll('.form-input');
+    const name = inputs[0].value.trim();
+    const phone = inputs[1].value.trim();
+    const coaching = inputs[2].value.trim();
+
+    if (!name || !phone) {
+      alert('Naam aur WhatsApp number zaroor bharo 🙏');
+      return;
+    }
+
+    // WhatsApp pre-filled message to owner
+    const msg = encodeURIComponent(`Namaskar! Main ${name} hoon, ${coaching || 'apne coaching centre'} se. BillBabu AI ka free trial chahiye. Mera number: ${phone}`);
+    window.open(`https://wa.me/917509473574?text=${msg}`, '_blank');
+
+    // Show success
+    const btn = document.querySelector('.form-btn');
+    btn.textContent = '✅ Request bhej diya! WhatsApp check karein.';
+    btn.style.background = 'var(--green-india)';
+  }
+
+  // Mic animation
+  document.querySelector('.mic-btn')?.addEventListener('click', function() {
+    this.style.transform = 'scale(1.2)';
+    setTimeout(() => this.style.transform = 'scale(1)', 300);
+  });
+
+  // Intersection observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.step-card, .feat-item, .price-card, .test-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
